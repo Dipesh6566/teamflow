@@ -14,17 +14,14 @@ const router = express.Router();
 // Protect all routes
 router.use(protect);
 
-// Resolve workspaceId from taskId for all routes below
-router.use(resolveTaskWorkspace);
-
 router
   .route('/:taskId')
-  .get(requireWorkspaceRole('member'), getTask)
-  .patch(requireWorkspaceRole('member'), updateTask)
-  .delete(requireWorkspaceRole('member'), deleteTask);
+  .get(resolveTaskWorkspace, requireWorkspaceRole('member'), getTask)
+  .patch(resolveTaskWorkspace, requireWorkspaceRole('member'), updateTask)
+  .delete(resolveTaskWorkspace, requireWorkspaceRole('member'), deleteTask);
 
 router
   .route('/:taskId/reorder')
-  .patch(requireWorkspaceRole('member'), reorderTask);
+  .patch(resolveTaskWorkspace, requireWorkspaceRole('member'), reorderTask);
 
 export default router;
